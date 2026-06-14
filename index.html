@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이규준 | 웹 포트폴리오</title>
+    <!-- Tailwind CSS (디자인을 위해 사용) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome (아이콘) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (눈누 - 폰트) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- 커스텀 설정 -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#4ade80', // 게임스러운 네온 그린
+                            DEFAULT: '#22c55e',
+                            dark: '#16a34a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 부드러운 스크롤 */
+        html { scroll-behavior: smooth; }
+        
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* 타이핑 효과 커서 애니메이션 */
+        .cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* 배경 그라데이션 애니메이션 */
+        .bg-gradient-animate {
+            background-size: 200% 200%;
+            animation: gradientMove 5s ease infinite;
+        }
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-300 font-sans antialiased selection:bg-brand selection:text-white">
+
+    <!-- 내비게이션 바 -->
+    <nav class="fixed w-full z-50 top-0 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <a href="#home" class="text-xl font-bold text-white tracking-wider">
+                    <span class="text-brand">&lt;</span> GYUJUN <span class="text-brand">/&gt;</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="hover:text-brand transition-colors text-sm font-medium">About Me</a>
+                    <a href="#skills" class="hover:text-brand transition-colors text-sm font-medium">Skills</a>
+                    <a href="#projects" class="hover:text-brand transition-colors text-sm font-medium">Projects</a>
+                    <a href="#contact" class="hover:text-brand transition-colors text-sm font-medium">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 메인 히어로 섹션 -->
+    <header id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+        <!-- 배경 장식 요소 -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand/20 rounded-full blur-3xl opacity-50 mix-blend-screen"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl opacity-50 mix-blend-screen"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <p class="text-brand font-medium mb-4 tracking-widest text-sm md:text-base">HELLO, WORLD!</p>
+            <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
+                안녕하세요, <br class="md:hidden">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand to-cyan-400 bg-gradient-animate">이규준</span>입니다.
+            </h1>
+            <h2 class="text-2xl md:text-3xl font-light text-slate-400 mb-8 h-10">
+                <span id="typewriter" class="cursor text-white font-medium"></span>
+            </h2>
+            <p class="text-lg text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                동양미래대학교 컴퓨터소프트웨어 공학과에 재학 중이며, <br class="hidden md:block">
+                탄탄한 서버 설계와 몰입감 넘치는 게임 개발에 열정을 가지고 있습니다.
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#projects" class="px-8 py-3 rounded-full bg-brand text-slate-900 font-bold hover:bg-brand-light transition-all hover:shadow-[0_0_20px_rgba(34,197,94,0.4)] transform hover:-translate-y-1">
+                    프로젝트 보기
+                </a>
+                <a href="#contact" class="px-8 py-3 rounded-full bg-transparent border border-slate-600 text-white font-bold hover:border-brand hover:text-brand transition-all transform hover:-translate-y-1">
+                    연락하기
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Me 섹션 -->
+    <section id="about" class="py-20 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 text-center">
+                <span class="text-brand">01.</span> About Me
+            </h2>
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="w-full md:w-1/3 relative group">
+                    <div class="absolute inset-0 bg-brand rounded-2xl transform translate-x-3 translate-y-3 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform"></div>
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="코딩 이미지" class="relative rounded-2xl w-full h-auto object-cover border border-slate-700 grayscale group-hover:grayscale-0 transition-all duration-500">
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h3 class="text-2xl font-bold text-white mb-4">"보이지 않는 곳에서 완벽을 추구합니다."</h3>
+                    <p class="text-slate-400 mb-6 leading-relaxed text-lg">
+                        동양미래대학교에서 컴퓨터소프트웨어 공학을 전공하고 있습니다. 눈에 보이는 화려함도 중요하지만, 그 근간이 되는 <strong>안정적이고 효율적인 백엔드 시스템 설계</strong>와 유저에게 즐거움을 주는 <strong>게임 로직 구현</strong>에 큰 흥미를 느낍니다.
+                    </p>
+                    <p class="text-slate-400 mb-8 leading-relaxed text-lg">
+                        새로운 기술 트렌드를 학습하는 것을 두려워하지 않으며, 직면한 버그와 오류를 해결해 나가는 과정 자체를 즐깁니다. 클린 코드 작성과 사용자 경험 최적화를 위해 끊임없이 고민합니다.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex items-center gap-4">
+                            <i class="fa-solid fa-gamepad text-2xl text-cyan-400"></i>
+                            <div>
+                                <h4 class="text-white font-bold">Game Dev</h4>
+                                <p class="text-sm text-slate-500">Unity, C#</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex items-center gap-4">
+                            <i class="fa-solid fa-server text-2xl text-brand"></i>
+                            <div>
+                                <h4 class="text-white font-bold">Backend</h4>
+                                <p class="text-sm text-slate-500">Server Architecture</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills 섹션 -->
+    <section id="skills" class="py-20 bg-slate-800/50 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 text-center">
+                <span class="text-brand">02.</span> Tech Stack
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 게임 개발 스킬 -->
+                <div class="bg-slate-900 p-8 rounded-2xl border border-slate-700 hover:border-cyan-500/50 transition-colors group">
+                    <div class="w-14 h-14 bg-cyan-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-vr-cardboard text-2xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Game Development</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-lg text-sm border border-slate-700">Unity 3D</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-lg text-sm border border-slate-700">C#</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-lg text-sm border border-slate-700">C++</span>
+                    </div>
+                </div>
+
+                <!-- 백엔드 스킬 -->
+                <div class="bg-slate-900 p-8 rounded-2xl border border-slate-700 hover:border-brand/50 transition-colors group">
+                    <div class="w-14 h-14 bg-brand/10 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-database text-2xl text-brand"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Backend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-lg text-sm border border-slate-700">Java</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-lg text-sm border border-slate-700">Spring Boot</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-lg text-sm border border-slate-700">Node.js</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-lg text-sm border border-slate-700">MySQL</span>
+                    </div>
+                </div>
+
+                <!-- 기타 스킬 -->
+                <div class="bg-slate-900 p-8 rounded-2xl border border-slate-700 hover:border-purple-500/50 transition-colors group">
+                    <div class="w-14 h-14 bg-purple-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-code-branch text-2xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Tools & Others</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-lg text-sm border border-slate-700">Git</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-lg text-sm border border-slate-700">GitHub</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-lg text-sm border border-slate-700">Linux</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-lg text-sm border border-slate-700">HTML/CSS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects 섹션 -->
+    <section id="projects" class="py-20 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 text-center">
+                <span class="text-brand">03.</span> Projects
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 프로젝트 1 -->
+                <div class="bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="h-48 bg-slate-700 relative flex items-center justify-center">
+                        <!-- 이미지 플레이스홀더 (나중에 실제 프로젝트 이미지로 교체하세요) -->
+                        <i class="fa-solid fa-gamepad text-6xl text-slate-600"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-white">2D 인디 게임 프로젝트 (예정)</h3>
+                            <a href="#" class="text-slate-400 hover:text-white"><i class="fa-brands fa-github text-xl"></i></a>
+                        </div>
+                        <p class="text-slate-400 mb-4 text-sm leading-relaxed">
+                            Unity를 활용하여 개발 예정인 2D 플랫포머 게임입니다. 캐릭터의 물리 엔진 조작과 적 AI 패턴, 그리고 스테이지 진행 로직을 구현할 계획입니다.
+                        </p>
+                        <div class="flex gap-2">
+                            <span class="text-xs font-medium text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded">Unity</span>
+                            <span class="text-xs font-medium text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded">C#</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 2 -->
+                <div class="bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="h-48 bg-slate-700 relative flex items-center justify-center">
+                         <i class="fa-solid fa-server text-6xl text-slate-600"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-white">커뮤니티 게시판 백엔드 서버</h3>
+                            <a href="#" class="text-slate-400 hover:text-white"><i class="fa-brands fa-github text-xl"></i></a>
+                        </div>
+                        <p class="text-slate-400 mb-4 text-sm leading-relaxed">
+                            회원가입, 로그인, 게시글 작성 및 댓글 기능을 포함하는 REST API 서버입니다. JWT를 활용한 인증과 데이터베이스 연동 기술을 학습하며 제작 중입니다.
+                        </p>
+                        <div class="flex gap-2">
+                            <span class="text-xs font-medium text-brand bg-brand/10 px-2 py-1 rounded">Java</span>
+                            <span class="text-xs font-medium text-brand bg-brand/10 px-2 py-1 rounded">Spring Boot</span>
+                            <span class="text-xs font-medium text-brand bg-brand/10 px-2 py-1 rounded">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact 섹션 -->
+    <section id="contact" class="py-20 bg-slate-800/50 border-t border-slate-800">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                <span class="text-brand">04.</span> Get In Touch
+            </h2>
+            <p class="text-slate-400 mb-10 text-lg">
+                새로운 도전과 협업의 기회를 언제나 환영합니다.<br>
+                게임 개발이나 백엔드 엔지니어링에 관한 이야기라면 더욱 좋습니다!
+            </p>
+            <a href="mailto:juni0893@dongyang.ac.kr" class="inline-block px-10 py-4 border-2 border-brand text-brand font-bold rounded-xl hover:bg-brand hover:text-slate-900 transition-all transform hover:-translate-y-1">
+                이메일 보내기
+            </a>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="py-8 bg-slate-950 border-t border-slate-800 text-center">
+        <div class="flex justify-center gap-6 mb-4">
+            <a href="https://github.com/juni0893-git" target="_blank" class="text-slate-400 hover:text-white text-2xl transition-colors">
+                <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="#" class="text-slate-400 hover:text-white text-2xl transition-colors">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+        </div>
+        <p class="text-slate-500 text-sm">
+            &copy; 2024 Gyujun Lee. All rights reserved. <br>
+            <span class="text-xs">Dongyang Mirae University - Computer Software Engineering</span>
+        </p>
+    </footer>
+
+    <!-- 타이핑 애니메이션 스크립트 -->
+    <script>
+        const words = ["Game Developer", "Backend Engineer", "Problem Solver", "Software Student"];
+        let i = 0;
+        let timer;
+
+        function typingEffect() {
+            let word = words[i].split("");
+            var loopTyping = function() {
+                if (word.length > 0) {
+                    document.getElementById('typewriter').innerHTML += word.shift();
+                } else {
+                    deletingEffect();
+                    return false;
+                }
+                timer = setTimeout(loopTyping, 100);
+            };
+            loopTyping();
+        }
+
+        function deletingEffect() {
+            let word = words[i].split("");
+            var loopDeleting = function() {
+                if (word.length > 0) {
+                    word.pop();
+                    document.getElementById('typewriter').innerHTML = word.join("");
+                } else {
+                    if (words.length > (i + 1)) {
+                        i++;
+                    } else {
+                        i = 0;
+                    }
+                    typingEffect();
+                    return false;
+                }
+                timer = setTimeout(loopDeleting, 50);
+            };
+            setTimeout(loopDeleting, 2000); // 단어 완성 후 대기 시간
+        }
+
+        // 초기 실행
+        typingEffect();
+    </script>
+</body>
+</html>
